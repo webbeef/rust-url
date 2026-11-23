@@ -22,7 +22,14 @@ pub fn url_origin(url: &Url) -> Origin {
             match result {
                 // https://url.spec.whatwg.org/#concept-url-origin
                 // The URL Standard takes the origin of the inner URL only for these schemes.
-                Ok(ref url) if matches!(url.scheme(), "http" | "https" | "file") => url_origin(url),
+                Ok(ref url)
+                    if matches!(
+                        url.scheme(),
+                        "http" | "https" | "file" | "trusted" | "tile" | "beaver"
+                    ) =>
+                {
+                    url_origin(url)
+                }
                 _ => Origin::new_opaque(),
             }
         }
